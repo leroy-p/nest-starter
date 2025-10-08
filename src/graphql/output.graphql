@@ -1,0 +1,27 @@
+input CreateUserInput {
+  firstName: String!
+  lastName: String
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): User!
+  removeUser(id: Int!): Boolean!
+  updateUser(updateUserInput: UpdateUserInput!): User!
+}
+
+type Query {
+  findManyUser: [User!]!
+  findOneUser(id: Int!): User
+}
+
+input UpdateUserInput {
+  firstName: String
+  id: Int!
+  lastName: String
+}
+
+type User {
+  firstName: String!
+  id: Int!
+  lastName: String!
+}
